@@ -1,6 +1,6 @@
 [versions]
 commonmark = "0.33.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 quarkus = "3.40.1.2"
 roq = "2.2.1"
 
