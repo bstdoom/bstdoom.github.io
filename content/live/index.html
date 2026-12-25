@@ -1,0 +1,51 @@
+---
+title: Live | B.S.T.
+description: Kommende Konzerte und vergangene Auftritte von B.S.T.
+layout: base
+years:
+  - 2026
+  - 2025
+  - 2024
+  - 2023
+---
+<section class="bg site-panel live-intro">
+  <h1 class="heading">Live</h1>
+  <p>Konzerte von B.S.T. – kommende Termine und bisherige Auftritte.</p>
+</section>
+
+<div class="release-detail-grid live-grid">
+  <div class="release-main-column">
+    <section class="bg site-panel live-section" id="kommende-konzerte">
+      <h2 class="heading">Kommende <strong>Konzerte</strong></h2>
+      {#let upcoming=site.collections.live.future.sortByDate(false)}
+      {#if upcoming}
+      <div class="live-list">
+        {#for concert in upcoming}
+        {#include partials/concert-card /}
+        {/for}
+      </div>
+      {#else}
+      <p class="live-empty">Im Moment sind keine Konzerte angekündigt.</p>
+      {/if}
+      {/let}
+    </section>
+
+    <section class="bg site-panel live-section" id="vergangene-konzerte">
+      <h2 class="heading">Vergangene <strong>Konzerte</strong></h2>
+      {#for year in page.data.years}
+      <section class="live-year-section" id="jahr-{=year}">
+        <h3>{=year}</h3>
+        <div class="live-list">
+          {#for concert in site.collections.live.past.filter('year', year).sortByDate(true)}
+          {#include partials/concert-card /}
+          {/for}
+        </div>
+      </section>
+      {/for}
+    </section>
+  </div>
+
+  <aside class="sidebar-inner">
+    {#include partials/live-archive-nav /}
+  </aside>
+</div>

@@ -1,0 +1,10 @@
+<nav aria-label="Konzerte nach Jahren" class="widget bg site-panel live-year-nav">
+  <h2 class="widget-title">Archiv</h2>
+  <a href="/live/#kommende-konzerte">Kommende Konzerte</a>
+  <a href="/live/#vergangene-konzerte">Vergangene Konzerte</a>
+  <ul>
+    {#for year in site.page('live/index.html').data.years}
+    <li><a href="/live/#jahr-{=year}">{=year}</a></li>
+    {/for}
+  </ul>
+</nav>

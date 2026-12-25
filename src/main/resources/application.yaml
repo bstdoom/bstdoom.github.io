@@ -18,5 +18,9 @@ quarkus:
     node-modules: build
 
 site:
+  collections:
+    live:
+      layout: concert
+      future: true
   ignored-files:
     - "**/.gitignore"

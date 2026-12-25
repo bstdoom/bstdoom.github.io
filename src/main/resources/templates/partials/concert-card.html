@@ -1,0 +1,30 @@
+<article class="latest-event">
+  <div class="tab-image">
+    <a aria-label="{=concert.title} ansehen" class="event-image-link" href="{=concert.url}">
+      {#if concert.data.getString('flyer')}
+      <img alt="Flyer: {=concert.title}" class="event-image" src="{=concert.file(concert.data.getString('flyer'))}">
+      {#else}
+      <span class="event-image-placeholder">B.S.T.</span>
+      {/if}
+    </a>
+  </div>
+  <div class="tab">
+    <ul>
+      <li class="active"><a aria-label="{=time:format(concert.date, 'dd.MM.yyyy')}: {=concert.title}" href="{=concert.url}"><span>{=concert.data.monthLabel}</span>{=time:format(concert.date, 'dd')}</a></li>
+      <li><a aria-label="Details zu {=concert.title}" href="{=concert.url}"><i aria-hidden="true" class="fa fa-angle-right"></i></a></li>
+    </ul>
+  </div>
+  <div class="tab-content event-details">
+    <div class="tab-pane active">
+      <a class="event-details-link" href="{=concert.url}">
+        <h4 class="media-heading">{=concert.title}</h4>
+        <ul class="event-content">
+          <li><span class="heading-side">Ort:</span><span class="info-side">{#if concert.data.getString('venue')}{=concert.data.getString('venue')}, {/if}{=concert.data.city}</span></li>
+          <li><span class="heading-side">Datum:</span><span class="info-side">{=time:format(concert.date, 'dd.MM.yyyy')}</span></li>
+          {#if concert.data.getString('doors')}<li><span class="heading-side">Einlass:</span><span class="info-side">{=concert.data.getString('doors')} Uhr</span></li>{/if}
+          {#if concert.data.getString('start')}<li><span class="heading-side">Beginn:</span><span class="info-side">{=concert.data.getString('start')} Uhr</span></li>{/if}
+        </ul>
+      </a>
+    </div>
+  </div>
+</article>

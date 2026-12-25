@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  {#include partials/head /}
+  <script defer src="/js/roq-concert.js"></script>
+</head>
+<body class="theme-body">
+{#include partials/navigation /}
+<main class="site-container site-main">
+  <div class="release-detail-grid live-grid event-detail-grid">
+    <article class="bg site-panel event-page">
+      <div class="event-content-inner">
+      <h1 class="heading">{=page.title}</h1>
+
+      {#if page.data.getString('teaser')}
+      <div class="event-teaser">
+        <img alt="{=page.title}" class="event-teaser-photo" src="{=page.file(page.data.getString('teaser'))}">
+      </div>
+      {#else if page.data.getString('flyer')}
+      <div class="event-teaser event-teaser-flyer">
+        <img alt="" aria-hidden="true" class="event-teaser-backdrop" src="{=page.file(page.data.getString('flyer'))}">
+        <img alt="Flyer: {=page.title}" class="event-teaser-foreground" src="{=page.file(page.data.getString('flyer'))}">
+      </div>
+      {/if}
+
+      <section class="event-entry-content">
+        <h2 class="heading">Konzert <strong>Info</strong></h2>
+        <div class="entry-content">{#insert /}</div>
+
+        {#if page.data.getJsonArray('gallery')}
+        <div aria-label="Bildergalerie" class="performancer-box event-gallery" data-event-gallery role="region">
+          <div class="event-gallery-header">
+            <h3 class="event-subheading">Galerie</h3>
+            <div class="event-gallery-controls" hidden>
+              <button aria-label="Vorheriges Bild" data-gallery-direction="previous" type="button"><i aria-hidden="true" class="fa fa-angle-left"></i></button>
+              <span aria-live="polite" class="event-gallery-position"></span>
+              <button aria-label="Nächstes Bild" data-gallery-direction="next" type="button"><i aria-hidden="true" class="fa fa-angle-right"></i></button>
+            </div>
+          </div>
+          <div class="carousel-inner event-gallery-viewport" tabindex="0">
+            <div class="event-gallery-track">
+              {#for image in page.data.getJsonArray('gallery')}
+              <figure class="event-gallery-slide">
+                <a href="{=page.file(image)}" rel="noopener noreferrer" target="_blank"><img alt="Konzertfoto: {=page.title}" src="{=page.file(image)}"></a>
+              </figure>
+              {/for}
+            </div>
+          </div>
+        </div>
+        {/if}
+      </section>
+
+      {#if page.data.getJsonArray('setlist')}
+      <section class="event-extra-section">
+        <h2 class="heading">Setlist</h2>
+        <ol class="live-setlist">{#for song in page.data.getJsonArray('setlist')}<li>{=song}</li>{/for}</ol>
+      </section>
+      {/if}
+      </div>
+    </article>
+
+    <aside class="sidebar-inner event-sidebar">
+      <section aria-label="Konzertdetails" class="widget bg site-panel event-facts">
+        <h2 class="widget-title">Details</h2>
+        <div class="event-date-row">
+          <div class="event-date-tile"><i aria-hidden="true" class="fa fa-calendar"></i><span>{=time:format(page.date, 'dd.MM.yyyy')}</span></div>
+          {#if page.data.getString('doors') || page.data.getString('start')}
+          <div class="event-date-tile"><i aria-hidden="true" class="fa fa-clock-o"></i><span>{#if page.data.getString('doors')}Einlass {=page.data.getString('doors')} Uhr{/if}{#if page.data.getString('doors') && page.data.getString('start')} · {/if}{#if page.data.getString('start')}Beginn {=page.data.getString('start')} Uhr{/if}</span></div>
+          {/if}
+          <div class="event-date-tile"><i aria-hidden="true" class="fa fa-map-marker"></i><span>{#if page.data.getString('venue')}{=page.data.getString('venue')}<br>{/if}{=page.data.city}</span></div>
+        </div>
+        {#if page.data.getJsonArray('links')}
+        <h3 class="event-sidebar-subheading">Links</h3>
+        <ul class="event-links">{#for link in page.data.getJsonArray('links').asJsonObjects}<li><a href="{=link.href}" rel="noopener noreferrer" target="_blank">{=link.label}</a></li>{/for}</ul>
+        {/if}
+      </section>
+      {#include partials/live-archive-nav /}
+    </aside>
+  </div>
+</main>
+{#include partials/footer /}
+</body>
+</html>
