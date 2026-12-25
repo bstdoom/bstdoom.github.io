@@ -12,8 +12,7 @@ The previous website is broken and cannot be repaired. The goal is to **reproduc
   https://web.archive.org/web/20250812070114/http://www.b-s-t.net/
 
 - Local project archive (inside this repo):
-  - `_tmp/`: contains the original **Grav CMS project** that generated the site
-  - `_tmp/theme/`: contains the purchased theme ("vocal") used for layout and styling
+  - `gradle/theme/vocal/`: contains the original purchased "vocal" theme; use it as a reference when creating new site parts
 
 ### Important Notes
 
