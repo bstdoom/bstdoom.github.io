@@ -81,6 +81,11 @@ tasks.matching { it.name.startsWith("quarkusGenerateCode") }.configureEach {
   dependsOn(prepareQuarkusJavaOutput)
 }
 
+// Roq reads concert content during augmentation, outside Gradle's usual resource inputs.
+tasks.named("quarkusAppPartsBuild") {
+  inputs.dir(layout.projectDirectory.dir("content/live")).withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 val roqCli = providers.gradleProperty("roq.cli")
   .orElse("${System.getProperty("user.home")}/.jbang/bin/roq")
   .get()

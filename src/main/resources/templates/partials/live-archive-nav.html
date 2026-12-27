@@ -1,0 +1,13 @@
+<nav aria-label="Konzerte nach Jahren" class="widget bg site-panel live-year-nav">
+  <h2 class="widget-title">Archiv</h2>
+  <ul>
+    {#for year in site.page('live/index.html').data.years}
+    <li>
+      <a aria-label="Konzerte {=year}" class="live-year-tile" href="/live/#jahr-{=year}">
+        <span aria-hidden="true" class="live-year-tile-icon"><i class="fa fa-calendar"></i></span>
+        <span class="live-year-tile-label">{=year}</span>
+      </a>
+    </li>
+    {/for}
+  </ul>
+</nav>

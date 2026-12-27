@@ -1,0 +1,13 @@
+{#if page.data.getJsonArray('videos')}
+<section aria-label="Konzertvideos" class="event-videos">
+  <h2 class="heading">Videos <strong>ansehen</strong></h2>
+  {#for video in page.data.getJsonArray('videos').asJsonObjects}
+  <figure class="event-video">
+    <div class="event-video-frame">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/{=video.youtubeId}" title="{=video.title}"></iframe>
+    </div>
+    <figcaption>{=video.title} <a href="{=video.href}" rel="noopener noreferrer" target="_blank">Auf YouTube ansehen</a></figcaption>
+  </figure>
+  {/for}
+</section>
+{/if}

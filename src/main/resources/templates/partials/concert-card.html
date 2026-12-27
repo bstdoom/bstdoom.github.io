@@ -1,0 +1,38 @@
+<article class="latest-event">
+  <div class="tab-image">
+    <a aria-label="{=concert.title} ansehen" class="event-image-link" href="{=concert.url}">
+      {#if concert.source.usePublicFiles}
+      <span class="event-image-placeholder">B.S.T.</span>
+      {#else if concert.fileExists('banner.jpg')}
+      <img alt="Konzert: {=concert.title}" class="event-image" src="{=concert.file('banner.jpg')}">
+      {#else if concert.fileExists('banner.png')}
+      <img alt="Konzert: {=concert.title}" class="event-image" src="{=concert.file('banner.png')}">
+      {#else if concert.fileExists('flyer.jpg')}
+      <img alt="Flyer: {=concert.title}" class="event-image" src="{=concert.file('flyer.jpg')}">
+      {#else if concert.fileExists('flyer.png')}
+      <img alt="Flyer: {=concert.title}" class="event-image" src="{=concert.file('flyer.png')}">
+      {#else if concert.data.getString('teaser')}
+      <img alt="Konzert: {=concert.title}" class="event-image" src="{=concert.file(concert.data.getString('teaser'))}">
+      {#else}
+      <span class="event-image-placeholder">B.S.T.</span>
+      {/if}
+    </a>
+  </div>
+  <div class="tab">
+    <ul>
+      <li class="active"><a aria-label="{=time:format(concert.date, 'dd.MM.yyyy')}: {=concert.title}" href="{=concert.url}"><span>{=concert.date.style('MMM')}</span>{=time:format(concert.date, 'dd')}</a></li>
+      <li><a aria-label="Details zu {=concert.title}" href="{=concert.url}"><i aria-hidden="true" class="fa fa-angle-right"></i></a></li>
+    </ul>
+  </div>
+  <div class="tab-content event-details">
+    <div class="tab-pane active">
+      <a class="event-details-link" href="{=concert.url}">
+        <h4 class="media-heading">{=concert.title}</h4>
+        <ul class="event-content">
+          <li><span class="heading-side">Ort:</span><span class="info-side">{#if concert.data.getString('venue') || concert.data.getString('city')}{#if concert.data.getString('venue')}{=concert.data.getString('venue')}{#if concert.data.getString('city')}, {/if}{/if}{#if concert.data.getString('city')}{=concert.data.getString('city')}{/if}{#if concert.data.getString('country', 'Deutschland') != 'Deutschland'}, {=concert.data.getString('country')}{/if}{#else}Ort folgt{/if}</span></li>
+          <li><span class="heading-side">Datum:</span><span class="info-side">{=time:format(concert.date, 'dd.MM.yyyy')}</span></li>
+        </ul>
+      </a>
+    </div>
+  </div>
+</article>
