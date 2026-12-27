@@ -1,10 +1,16 @@
 <nav aria-label="Konzerte nach Jahren" class="widget bg site-panel live-year-nav">
   <h2 class="widget-title">Archiv</h2>
-  <a href="/live/#kommende-konzerte">Kommende Konzerte</a>
-  <a href="/live/#vergangene-konzerte">Vergangene Konzerte</a>
   <ul>
     {#for year in site.page('live/index.html').data.years}
-    <li><a href="/live/#jahr-{=year}">{=year}</a></li>
+    <li>
+      <a aria-label="Konzerte {=year}" class="live-year-tile" href="/live/#jahr-{=year}">
+        <span aria-hidden="true" class="live-year-tile-icon"><i class="fa fa-calendar"></i></span>
+        <span class="live-year-tile-label">{=year}</span>
+      </a>
+    </li>
     {/for}
   </ul>
+  <a href="https://www.setlist.fm/setlists/bst-63ca4ee3.html" rel="noopener noreferrer" target="_blank" class="live-setlist-link">
+    <span class="live-setlist-link-icon"><i class="fa fa-list"></i></span>
+    <span class="live-setlist-link-label">Setlists</span>
 </nav>

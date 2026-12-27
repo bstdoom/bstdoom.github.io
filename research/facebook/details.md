@@ -23,15 +23,15 @@ Source: the individual Facebook event pages linked in [events.csv](events.csv). 
 ## 2023
 
 - **10.11. Revolt! Isole, Bambi galore:** Facebook start 20:30; doors 20:00. Bands: Isole, B.S.T. and Atramentum. The 29.04. event description names this as B.S.T.'s replacement date.
-- **29.04. Hamburg City Doom Vol. 2, Bambi galore:** **B.S.T. cancelled.** The updated description says Dust from Bielefeld stepped in, alongside Fvneral Fvkk, Eremit and Servants To The Tide. This must not be treated as a played B.S.T. show.
+- **29.04. Hamburg City Doom Vol. 2, Bambi galore:** The updated Facebook description says B.S.T. cancelled and Dust from Bielefeld stepped in, alongside Fvneral Fvkk, Eremit and Servants To The Tide. The band clarified on 26.12.2026 that it did not play this date. The earlier poster at https://hamburgcitydoom.de/hcd02/website.png still depicts B.S.T., so it does not prove participation. No B.S.T. Live page.
 - **11.02. B.S.T. / The Hidden Spirit / The Art of Havoc, Bar 227:** Doors 20:00, music 20:30. The Facebook description states that the concert sold out and there was no door sale.
 
 ## 2022
 
-- **11.–13.11. Doom Over Vienna XVI, Escape Wien:** Facebook event starts 11.11. at 19:00 and ends 13.11. at 01:00. Line-up includes B.S.T., Chains, Magma Rise, Marche Funèbre, Monasterium, Obsidian Sea, Pilgrimage, Speck, Spiritus Mortis and Tears of Fire. **B.S.T.'s specific performance day is not stated** in the event description.
+- **11.–13.11. Doom Over Vienna XVI, Escape Wien:** Facebook event starts 11.11. at 19:00 and ends 13.11. at 01:00. Line-up includes B.S.T., Chains, Magma Rise, Marche Funèbre, Monasterium, Obsidian Sea, Pilgrimage, Speck, Spiritus Mortis and Tears of Fire. Facebook does not state B.S.T.'s performance day; the band confirmed Friday, 11.11.2022, and the setlist on 26.12.2026.
 - **19.10. Thronehammer and B.S.T., Fundbureau Hamburg:** Facebook start and doors 19:30; music 20:30. The description calls the concert “Doombureau”.
 - **30.07. Herbst pre-listening Frühschoppen:** Facebook start 10:30. Listening session at the B.S.T. camp at Headbangers Open Air, before the album's release. **No live concert.**
-- **30.04. Hamburg City Doom, Bambi galore:** Facebook start 18:30; the description says doors 18:00. Bands: B.S.T., Glare Of The Sun, Shakhtyor and Voidhaven. The Facebook event currently has **no clickable cover photo**; only Bambi galore's generic thumbnail is visible in the list.
+- **30.04. Hamburg City Doom, Bambi galore:** The band confirmed on 26.12.2026 that they did not play for scheduling reasons. The Facebook event advertised B.S.T., Glare Of The Sun, Shakhtyor and Voidhaven, but is not evidence of a played B.S.T. show. It currently has **no clickable cover photo**; only Bambi galore's generic thumbnail is visible in the list.
 
 ## 2021
 
@@ -46,7 +46,7 @@ Source: the individual Facebook event pages linked in [events.csv](events.csv). 
 
 ## 2019
 
-- **08.–10.11. Doom Over Vienna XIV, Escape Wien:** Facebook event begins 08.11. at 19:00 and ends 10.11. at 01:59. Line-up: Clouds, Darkher, Night Gaunt, Monasterium, B.S.T., Bitterdusk, Lone Wanderer, Wall of Sleep, Kielkropf and Deumus. **B.S.T.'s specific performance day is not stated.**
+- **08.–10.11. Doom Over Vienna XIV, Escape Wien:** Facebook event begins 08.11. at 19:00 and ends 10.11. at 01:59. Its lineup names B.S.T., but the band confirmed on 26.12.2026 that they did not play this festival. Do not publish it as a B.S.T. concert.
 - **18.–19.10. Metal Inferno Festival, Paderborn:** Facebook event starts 18.10. at 16:30. **B.S.T. appear in the line-up for Saturday, 19.10.**, whose doors were 15:30 and music began 16:00. The large two-day bill is in the event description.
 - **07.05. Revolt! The Skull, Bambi galore:** Doors 19:00, music 19:30. Bands: The Skull, Worshipper and B.S.T.
 

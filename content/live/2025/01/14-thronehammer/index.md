@@ -2,12 +2,15 @@
 title: Thronehammer, B.S.T.
 description: B.S.T. und Thronehammer in Kiel.
 date: 2025-01-14
-monthLabel: Jan
-link: /live/2025-01-14-thronehammer/
-year: 2025
 city: Kiel
 venue: Alte Meierei Kiel
-flyer: flyer.jpg
+links:
+  - label: Facebook-Veranstaltung
+    href: https://www.facebook.com/events/496674419899995/
 ---
 
 B.S.T. und Thronehammer in der Alten Meierei Kiel.
+
+## Bands
+
+- Thronehammer

@@ -12,15 +12,30 @@
       <div class="event-content-inner">
       <h1 class="heading">{=page.title}</h1>
 
-      {#if page.data.getString('teaser')}
+      {#if page.source.usePublicFiles == false}
+      {#if page.fileExists('banner.jpg')}
+      <div class="event-teaser">
+        <img alt="Konzert: {=page.title}" class="event-teaser-photo" src="{=page.file('banner.jpg')}">
+      </div>
+      {#else if page.fileExists('banner.png')}
+      <div class="event-teaser">
+        <img alt="Konzert: {=page.title}" class="event-teaser-photo" src="{=page.file('banner.png')}">
+      </div>
+      {#else if page.fileExists('flyer.jpg')}
+      <div class="event-teaser event-teaser-flyer">
+        <img alt="" aria-hidden="true" class="event-teaser-backdrop" src="{=page.file('flyer.jpg')}">
+        <img alt="Flyer: {=page.title}" class="event-teaser-foreground" src="{=page.file('flyer.jpg')}">
+      </div>
+      {#else if page.fileExists('flyer.png')}
+      <div class="event-teaser event-teaser-flyer">
+        <img alt="" aria-hidden="true" class="event-teaser-backdrop" src="{=page.file('flyer.png')}">
+        <img alt="Flyer: {=page.title}" class="event-teaser-foreground" src="{=page.file('flyer.png')}">
+      </div>
+      {#else if page.data.getString('teaser')}
       <div class="event-teaser">
         <img alt="{=page.title}" class="event-teaser-photo" src="{=page.file(page.data.getString('teaser'))}">
       </div>
-      {#else if page.data.getString('flyer')}
-      <div class="event-teaser event-teaser-flyer">
-        <img alt="" aria-hidden="true" class="event-teaser-backdrop" src="{=page.file(page.data.getString('flyer'))}">
-        <img alt="Flyer: {=page.title}" class="event-teaser-foreground" src="{=page.file(page.data.getString('flyer'))}">
-      </div>
+      {/if}
       {/if}
 
       <section class="event-entry-content">
@@ -48,14 +63,9 @@
           </div>
         </div>
         {/if}
+        {#include partials/concert-videos /}
       </section>
 
-      {#if page.data.getJsonArray('setlist')}
-      <section class="event-extra-section">
-        <h2 class="heading">Setlist</h2>
-        <ol class="live-setlist">{#for song in page.data.getJsonArray('setlist')}<li>{=song}</li>{/for}</ol>
-      </section>
-      {/if}
       </div>
     </article>
 
@@ -64,10 +74,7 @@
         <h2 class="widget-title">Details</h2>
         <div class="event-date-row">
           <div class="event-date-tile"><i aria-hidden="true" class="fa fa-calendar"></i><span>{=time:format(page.date, 'dd.MM.yyyy')}</span></div>
-          {#if page.data.getString('doors') || page.data.getString('start')}
-          <div class="event-date-tile"><i aria-hidden="true" class="fa fa-clock-o"></i><span>{#if page.data.getString('doors')}Einlass {=page.data.getString('doors')} Uhr{/if}{#if page.data.getString('doors') && page.data.getString('start')} · {/if}{#if page.data.getString('start')}Beginn {=page.data.getString('start')} Uhr{/if}</span></div>
-          {/if}
-          <div class="event-date-tile"><i aria-hidden="true" class="fa fa-map-marker"></i><span>{#if page.data.getString('venue')}{=page.data.getString('venue')}<br>{/if}{=page.data.city}</span></div>
+          <div class="event-date-tile"><i aria-hidden="true" class="fa fa-map-marker"></i><span>{#if page.data.getString('venue') || page.data.getString('city')}{#if page.data.getString('venue')}{=page.data.getString('venue')}{#if page.data.getString('city')}<br>{/if}{/if}{#if page.data.getString('city')}{=page.data.getString('city')}{/if}{#if page.data.getString('country', 'Deutschland') != 'Deutschland'}, {=page.data.getString('country')}{/if}{#else}Ort folgt{/if}</span></div>
         </div>
         {#if page.data.getJsonArray('links')}
         <h3 class="event-sidebar-subheading">Links</h3>

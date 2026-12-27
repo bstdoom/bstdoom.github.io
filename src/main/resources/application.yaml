@@ -18,9 +18,11 @@ quarkus:
     node-modules: build
 
 site:
+  default-locale: de
   collections:
     live:
       layout: concert
       future: true
+      link: /live/:year-:month-:day/
   ignored-files:
     - "**/.gitignore"

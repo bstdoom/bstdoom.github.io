@@ -785,27 +785,62 @@ iframe {
 }
 
 .live-year-nav .widget-title {
-  margin-bottom: 15px;
-}
-
-.live-year-nav a {
-  color: #d0d0d0;
-  display: block;
-  font-size: 18px;
-  padding: 6px 0;
-  text-decoration: none;
-}
-
-.live-year-nav a:hover {
-  color: #fff;
-  text-decoration: underline;
+  margin-bottom: 18px;
 }
 
 .live-year-nav ul {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   list-style: none;
-  margin: 8px 0 0;
-  padding: 0 0 0 14px;
-  border-left: 1px solid #555;
+  margin: 0;
+  padding: 0;
+}
+
+.live-year-nav li {
+  min-width: 0;
+}
+
+.live-year-nav .live-year-tile {
+  background: #d8d8d8;
+  color: #282828;
+  display: flex;
+  flex-direction: column;
+  font-size: 18px;
+  font-weight: 700;
+  min-height: 74px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.live-year-tile-icon {
+  align-items: center;
+  background: #303030;
+  color: #e0e0e0;
+  display: flex;
+  flex: 1;
+  font-size: 21px;
+  justify-content: center;
+}
+
+.live-year-tile-label {
+  line-height: 1;
+  padding: 8px 2px;
+}
+
+.live-year-nav .live-year-tile:hover,
+.live-year-nav .live-year-tile:focus-visible {
+  background: #c7c7c7;
+  color: #282828;
+}
+
+.live-year-nav .live-year-tile:hover .live-year-tile-icon,
+.live-year-nav .live-year-tile:focus-visible .live-year-tile-icon {
+  background: #454545;
+}
+
+.live-year-nav .live-year-tile:focus-visible {
+  outline-color: #d8d8d8;
 }
 
 .event-page {
@@ -864,6 +899,40 @@ iframe {
 
 .event-entry-content .heading {
   margin-bottom: 16px;
+}
+
+.event-videos {
+  margin-top: 40px;
+}
+
+.event-video {
+  margin: 0;
+}
+
+.event-video + .event-video {
+  margin-top: 28px;
+}
+
+.event-video-frame {
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+
+.event-video-frame iframe {
+  border: 0;
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.event-video figcaption {
+  color: #bbb;
+  margin-top: 10px;
+}
+
+.event-video figcaption a {
+  color: #fff;
+  margin-left: 8px;
 }
 
 .event-gallery {
@@ -956,14 +1025,6 @@ iframe {
   object-fit: contain;
 }
 
-.event-extra-section {
-  margin-top: 40px;
-}
-
-.event-extra-section .heading {
-  margin-bottom: 18px;
-}
-
 .event-date-row {
   display: flex;
   flex-wrap: wrap;
@@ -1025,7 +1086,7 @@ iframe {
   margin: 28px 0 12px;
 }
 
-.live-setlist {
+.event-entry-content .entry-content ol {
   color: #ddd;
   line-height: 1.8;
 }

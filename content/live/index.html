@@ -7,6 +7,15 @@ years:
   - 2025
   - 2024
   - 2023
+  - 2022
+  - 2021
+  - 2020
+  - 2019
+  - 2018
+  - 2017
+  - 2016
+  - 2014
+  - 2010
 ---
 <section class="bg site-panel live-intro">
   <h1 class="heading">Live</h1>
@@ -36,8 +45,10 @@ years:
       <section class="live-year-section" id="jahr-{=year}">
         <h3>{=year}</h3>
         <div class="live-list">
-          {#for concert in site.collections.live.past.filter('year', year).sortByDate(true)}
+          {#for concert in site.collections.live.past.sortByDate(true)}
+          {#if concert.date.year == year}
           {#include partials/concert-card /}
+          {/if}
           {/for}
         </div>
       </section>

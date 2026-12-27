@@ -2,12 +2,25 @@
 title: Revolt! Isole, B.S.T., Atramentum
 description: B.S.T., Isole und Atramentum bei Revolt! in Hamburg.
 date: 2023-11-10
-monthLabel: Nov
-link: /live/2023-11-10-revolt-isole/
-year: 2023
 city: Hamburg
 venue: Bambi galore
-flyer: flyer.jpg
+links:
+  - label: Facebook-Veranstaltung
+    href: https://www.facebook.com/events/2449592361856504/
 ---
 
 B.S.T. mit Isole und Atramentum bei Revolt! im Bambi galore in Hamburg.
+
+## Bands
+
+- Isole
+- Atramentum
+
+## Setlist
+
+1. Nur ein Tag im Leben
+2. Aufgabe
+3. Die Lüge
+4. Brenne
+5. Was jetzt noch bleibt
+6. Ride On
