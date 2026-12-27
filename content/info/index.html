@@ -2,6 +2,11 @@
 title: Info
 description: B.S.T. Band Info
 layout: base
+links:
+  - label: Setlist.fm – Setlists von B.S.T.
+    href: https://www.setlist.fm/setlists/bst-63ca4ee3.html
+  - label: "Metal Archives – B.S.T."
+    href: https://www.metal-archives.com/bands/B.S.T./3540310143
 ---
 <section class="info-page release-detail-page">
   <div class="release-detail-grid">
@@ -62,6 +67,16 @@ layout: base
             <div class="download-copy"><p><a href="{=page.file('bst-unterdeck-promo.pdf')}">Promo Flyer Unter Deck</a></p></div>
           </div>
         </div>
+      </div>
+      <div class="widget bg site-panel external-links-widget">
+        <h3 class="widget-title">Links</h3>
+        {#if page.data.getJsonArray('links')}
+        <ul class="external-links-list">
+          {#for link in page.data.getJsonArray('links').asJsonObjects}
+          <li><a href="{=link.href}" rel="noopener noreferrer" target="_blank">{=link.label}</a></li>
+          {/for}
+        </ul>
+        {/if}
       </div>
     </div>
   </div>
